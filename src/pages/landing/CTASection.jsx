@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { MdArrowForward } from 'react-icons/md';
+import { MdArrowForward, MdDownload } from 'react-icons/md';
 import Button from '../../components/ui/Button';
+import { usePWAInstall } from '../../hooks/usePWAInstall';
 
 export default function CTASection() {
   const navigate = useNavigate();
+  const { canInstall, install } = usePWAInstall();
+
   return (
     <section className="py-20 bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 relative overflow-hidden">
       {/* Background circles */}
@@ -23,15 +26,29 @@ export default function CTASection() {
           <p className="text-emerald-100 text-lg mb-8 max-w-xl mx-auto">
             Create your first trip in seconds. No signup, no credit card, no nonsense.
           </p>
-          <Button
-            variant="secondary"
-            size="xl"
-            onClick={() => navigate('/app/trips')}
-            rightIcon={<MdArrowForward size={22} />}
-            className="!bg-white !text-emerald-700 hover:!bg-emerald-50 font-bold shadow-xl"
-          >
-            Get Started — It's Free
-          </Button>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button
+              variant="secondary"
+              size="xl"
+              onClick={() => navigate('/app/trips')}
+              rightIcon={<MdArrowForward size={22} />}
+              className="!bg-white !text-emerald-700 hover:!bg-emerald-50 font-bold shadow-xl"
+            >
+              Get Started — It's Free
+            </Button>
+
+            {canInstall && (
+              <Button
+                variant="outline"
+                size="xl"
+                onClick={install}
+                leftIcon={<MdDownload size={22} />}
+                className="!border-2 !border-white !text-white hover:!bg-white hover:!text-emerald-700 font-bold"
+              >
+                Install App
+              </Button>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>

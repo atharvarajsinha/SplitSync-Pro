@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  MdMenu, MdClose, MdLightMode, MdDarkMode, MdAdd, MdSearch,
+  MdMenu, MdClose, MdLightMode, MdDarkMode, MdAdd, MdSearch, MdDownload,
 } from 'react-icons/md';
 import { useTheme } from '../../context/ThemeContext';
 import { useSearch } from '../../hooks/useSearch';
 import Button from '../ui/Button';
 import SearchBar from '../ui/SearchBar';
 import { getCategoryInfo, formatCurrency } from '../../utils/helpers';
+import { usePWAInstall } from "../../hooks/usePWAInstall";
 
 const NAV_LINKS = [
   { to: '/#features',    label: 'Features'     },
@@ -89,6 +90,7 @@ function SearchResults({ results, total, query, onClose }) {
 
 // ── Landing Navbar (shown on / home page) ──────────────────────────────────
 export function LandingNavbar() {
+  const { canInstall, install } = usePWAInstall();
   const { isDark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
@@ -126,6 +128,18 @@ export function LandingNavbar() {
               className="p-2 rounded-lg text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
               {isDark ? <MdLightMode size={20} /> : <MdDarkMode size={20} />}
             </button>
+            {canInstall && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={install}
+                className="!px-3"
+                aria-label="Install App"
+                title="Install App"
+              >
+                <MdDownload size={18} />
+              </Button>
+            )}
             <Button variant="gradient" size="sm" onClick={() => navigate('/app/trips')}
               leftIcon={<MdAdd size={16} />} className="hidden md:inline-flex">
               Create Trip
