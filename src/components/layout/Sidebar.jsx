@@ -7,7 +7,7 @@ import {
 } from 'react-icons/md';
 import { useApp } from '../../context/AppContext';
 import { Link } from 'react-router-dom';
-import { usePWAInstall } from '../../hooks/usePWAInstall';
+import { usePWA } from '../../context/PWAContext';
 import Button from '../ui/Button';
 
 const TOP_NAV = [
@@ -48,7 +48,7 @@ function NavItem({ to, icon: Icon, label, onClick }) {
 
 function SidebarContent({ tripId, onClose }) {
   const { getTripById } = useApp();
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
   const trip = tripId ? getTripById(tripId) : null;
 
   return (

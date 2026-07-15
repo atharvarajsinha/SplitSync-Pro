@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MdArrowForward, MdPlayArrow, MdDownload } from 'react-icons/md';
 import Button from '../../components/ui/Button';
-import {usePWAInstall} from "../../hooks/usePWAInstall";
+import { usePWA } from '../../context/PWAContext';
 
 const floatVariants = {
   animate: { y: [0, -12, 0], transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' } },
@@ -29,7 +29,7 @@ function IllustrationCard({ emoji, label, amount, color, delay = 0 }) {
 
 export default function HeroSection() {
   const navigate = useNavigate();
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-white via-emerald-50/30 to-teal-50/50 dark:from-gray-950 dark:via-gray-900 dark:to-emerald-950/20 pt-16 pb-24">

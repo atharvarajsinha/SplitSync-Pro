@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import { FaGithub } from 'react-icons/fa';
 import { MdDownload } from 'react-icons/md';
 import Button from '../../components/ui/Button';
-import { usePWAInstall } from '../../hooks/usePWAInstall';
+import { usePWA } from '../../context/PWAContext';
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
   
   return (
     <footer className="bg-gray-950 text-gray-400 py-12">

@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { MdArrowForward, MdDownload } from 'react-icons/md';
 import Button from '../../components/ui/Button';
-import { usePWAInstall } from '../../hooks/usePWAInstall';
+import { usePWA } from "../../context/PWAContext";
 
 export default function CTASection() {
   const navigate = useNavigate();
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
 
   return (
     <section className="py-20 bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 relative overflow-hidden">

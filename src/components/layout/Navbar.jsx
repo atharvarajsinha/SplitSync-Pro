@@ -9,13 +9,14 @@ import { useSearch } from '../../hooks/useSearch';
 import Button from '../ui/Button';
 import SearchBar from '../ui/SearchBar';
 import { getCategoryInfo, formatCurrency } from '../../utils/helpers';
-import { usePWAInstall } from "../../hooks/usePWAInstall";
+import { usePWA } from '../../context/PWAContext';
 
 const NAV_LINKS = [
-  { to: '/#features',    label: 'Features'     },
-  { to: '/#how-it-works',label: 'How it Works' },
-  { to: '/#pricing',     label: 'Pricing'      },
-  { to: '/#faq',         label: 'FAQ'          },
+  { to: '', label: 'Home' },
+  { to: '/#features', label: 'Features' },
+  { to: '/#how-it-works', label: 'How it Works' },
+  { to: '/#pricing', label: 'Pricing' },
+  { to: '/#faq', label: 'FAQ' },
 ];
 
 // ── Global search results popover ─────────────────────────────────────────
@@ -90,10 +91,39 @@ function SearchResults({ results, total, query, onClose }) {
 
 // ── Landing Navbar (shown on / home page) ──────────────────────────────────
 export function LandingNavbar() {
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
   const { isDark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
+
+  const handleNavClick = (to) => {
+    setMobileOpen(false);
+
+    setTimeout(() => {
+      if (!to) {
+        if (window.location.pathname === "/") {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        } else {
+          navigate("/");
+        }
+        return;
+      }
+
+      const id = to.split("#")[1];
+
+      if (window.location.pathname === "/") {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      } else {
+        navigate(`/#${id}`);
+      }
+    }, 300);
+  };
 
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-gray-200/80 dark:border-gray-700/80 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
@@ -164,10 +194,13 @@ export function LandingNavbar() {
           >
             <div className="px-4 py-3 space-y-1">
               {NAV_LINKS.map(l => (
-                <a key={l.to} href={l.to} onClick={() => setMobileOpen(false)}
-                  className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                <button
+                  key={l.to}
+                  onClick={() => handleNavClick(l.to)}
+                  className="block py-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                >
                   {l.label}
-                </a>
+                </button>
               ))}
               <Button variant="gradient" size="sm" fullWidth className="mt-3"
                 onClick={() => { navigate('/app/trips'); setMobileOpen(false); }}>
@@ -184,7 +217,7 @@ export function LandingNavbar() {
 // ── App Navbar (shown inside /app) ─────────────────────────────────────────
 export function AppNavbar({ onMenuToggle }) {
   const { isDark, toggleTheme } = useTheme();
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
   const { query, setQuery, results, total } = useSearch();
   const [searchFocused, setSearchFocused] = useState(false);
   const navigate = useNavigate();
@@ -226,12 +259,12 @@ export function AppNavbar({ onMenuToggle }) {
       <div className="ml-auto flex items-center gap-2">
         {canInstall && (
           <Button
-          variant="ghost"
-          onClick={install}
-          aria-label="Install App"
-          title="Install App"
+            variant="ghost"
+            onClick={install}
+            aria-label="Install App"
+            title="Install App"
           >
-            <MdDownload size={18}/>
+            <MdDownload size={18} />
           </Button>
         )}
         {/* Theme toggle */}

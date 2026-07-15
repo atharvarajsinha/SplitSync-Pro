@@ -14,7 +14,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { CURRENCIES } from '../constants';
 import { exportJSON, importJSON } from '../utils/exportImport';
-import { usePWAInstall } from '../hooks/usePWAInstall';
+import { usePWA } from '../context/PWAContext';
 
 function Section({ title, icon, children }) {
   return (
@@ -37,7 +37,7 @@ export default function SettingsPage() {
   const { theme, toggleTheme }  = useTheme();
   const { toast } = useToast();
   const fileRef   = useRef(null);
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isInstalled } = usePWA();
 
   const [confirmClear, setConfirmClear] = useState(false);
 
