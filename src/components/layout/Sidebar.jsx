@@ -52,12 +52,15 @@ function SidebarContent({ tripId, onClose }) {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="flex items-center justify-between px-4 py-5 border-b border-gray-200 dark:border-gray-700 shrink-0">
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
-            <span className="text-white font-bold text-sm">S</span>
-          </div>
-          <span className="font-bold text-gray-900 dark:text-white">
-            SplitSync<span className="text-emerald-500">-Pro</span>
+          <img
+            src="/logo.png"
+            alt="SplitSync Pro Logo"
+            className="w-10 h-10 object-contain"
+          />
+          <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+            SplitSync<span className="text-emerald-500"> Pro</span>
           </span>
         </Link>
         {onClose && (

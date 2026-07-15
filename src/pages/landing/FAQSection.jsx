@@ -3,8 +3,8 @@ import Accordion from '../../components/ui/Accordion';
 
 const FAQ_ITEMS = [
   {
-    question: 'Does SplitSync-Pro require an account or internet connection?',
-    answer: 'No. SplitSync-Pro is completely frontend-only. All data is stored in your browser\'s LocalStorage. No account, no internet, no server.',
+    question: 'Does SplitSync Pro require an account or internet connection?',
+    answer: 'No. SplitSync Pro is completely frontend-only. All data is stored in your browser\'s LocalStorage. No account, no internet, no server.',
   },
   {
     question: 'What split methods are supported?',
@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
     answer: 'Mark any expense as an advance payment. The amount is distributed as a negative balance (everyone owes the payer), which automatically reduces future settlement amounts.',
   },
   {
-    question: 'Is SplitSync-Pro mobile friendly?',
+    question: 'Is SplitSync Pro mobile friendly?',
     answer: 'Yes. The app is fully responsive — collapsible sidebar, responsive tables, and touch-friendly controls work across all screen sizes.',
   },
 ];

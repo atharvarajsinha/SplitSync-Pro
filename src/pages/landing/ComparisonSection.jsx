@@ -30,12 +30,12 @@ export default function ComparisonSection() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="inline-block text-sm font-semibold text-emerald-600 uppercase tracking-wider mb-3">Why SplitSync-Pro</span>
+          <span className="inline-block text-sm font-semibold text-emerald-600 uppercase tracking-wider mb-3">Why SplitSync Pro</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
             The smarter way to split
           </h2>
           <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-            See how SplitSync-Pro compares to traditional expense-sharing methods.
+            See how SplitSync Pro compares to traditional expense-sharing methods.
           </p>
         </motion.div>
 
@@ -49,7 +49,7 @@ export default function ComparisonSection() {
           <div className="grid grid-cols-3 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 border-b border-gray-200 dark:border-gray-700">
             <div className="px-5 py-4 text-sm font-semibold text-gray-700 dark:text-gray-300">Feature</div>
             <div className="px-5 py-4 text-center text-sm font-semibold text-gray-500 dark:text-gray-400">Traditional</div>
-            <div className="px-5 py-4 text-center text-sm font-bold text-emerald-700 dark:text-emerald-400">SplitSync-Pro</div>
+            <div className="px-5 py-4 text-center text-sm font-bold text-emerald-700 dark:text-emerald-400">SplitSync Pro</div>
           </div>
           {/* Rows */}
           {rows.map((row, i) => (

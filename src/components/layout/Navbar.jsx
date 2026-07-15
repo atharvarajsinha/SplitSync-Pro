@@ -101,12 +101,12 @@ export function LandingNavbar() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src="/logo.png"
-              alt="SplitSync-Pro Logo"
+              alt="SplitSync Pro Logo"
               className="w-10 h-10 object-contain"
             />
 
             <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              SplitSync<span className="text-emerald-500">-Pro</span>
+              SplitSync<span className="text-emerald-500"> Pro</span>
             </span>
           </Link>
 
@@ -183,12 +183,17 @@ export function AppNavbar({ onMenuToggle }) {
       </button>
 
       {/* Logo (mobile) */}
-      <Link to="/" className="lg:hidden flex items-center gap-2">
-        <div className="w-7 h-7 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center">
-          <span className="text-white font-bold text-xs">S</span>
-        </div>
-        <span className="font-bold text-gray-900 dark:text-white text-sm">SplitSync<span className="text-emerald-500">-Pro</span></span>
-      </Link>
+          <Link to="/" className="flex items-center gap-2">
+            <img
+              src="/logo.png"
+              alt="SplitSync Pro Logo"
+              className="w-10 h-10 object-contain"
+            />
+
+            <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              SplitSync<span className="text-emerald-500"> Pro</span>
+            </span>
+          </Link>
 
       {/* Search */}
       <div className="relative flex-1 max-w-md hidden sm:block">

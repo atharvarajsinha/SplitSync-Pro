@@ -61,7 +61,7 @@ export default function SettingsPage() {
 
   return (
     <PageWrapper>
-      <PageHeader title="Settings" subtitle="Customize your SplitSync-Pro experience" />
+      <PageHeader title="Settings" subtitle="Customize your SplitSync Pro experience" />
 
       <div className="max-w-2xl space-y-6">
 
@@ -140,7 +140,7 @@ export default function SettingsPage() {
 
         {/* App info */}
         <div className="text-center text-xs text-gray-400 dark:text-gray-600 space-y-1 py-4">
-          <p>SplitSync-Pro v1.0.0</p>
+          <p>SplitSync Pro v1.0.0</p>
           <p>{trips.length} trips · {members.length} members · {expenses.length} expenses</p>
           <p>All data stored locally in your browser</p>
         </div>

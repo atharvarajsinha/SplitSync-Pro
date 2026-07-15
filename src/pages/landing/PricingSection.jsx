@@ -29,7 +29,7 @@ export default function PricingSection() {
           <span className="inline-block text-sm font-semibold text-emerald-600 uppercase tracking-wider mb-3">Pricing</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Completely Free</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-10">
-            No tiers. No hidden fees. No credit card. SplitSync-Pro is and always will be free.
+            No tiers. No hidden fees. No credit card. SplitSync Pro is and always will be free.
           </p>
 
           <motion.div

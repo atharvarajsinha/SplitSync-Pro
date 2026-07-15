@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const TESTIMONIALS = [
   { name: 'Priya Sharma',   role: 'Frequent Traveler',     avatar: '👩‍💼', color: '#ef4444',
-    text: 'Used SplitSync-Pro for our Goa trip. The percentage split feature saved so many arguments. Absolutely love it!' },
+    text: 'Used SplitSync Pro for our Goa trip. The percentage split feature saved so many arguments. Absolutely love it!' },
   { name: 'Rahul Verma',    role: 'College Student',        avatar: '👨‍🎓', color: '#3b82f6',
     text: 'We use this for every hostel trip. The settlement calculator means we settle in 3 payments instead of 15!' },
   { name: 'Ananya Reddy',   role: 'HR Manager',             avatar: '👩‍💻', color: '#8b5cf6',
@@ -10,7 +10,7 @@ const TESTIMONIALS = [
   { name: 'Dev Kapoor',     role: 'Road Tripper',           avatar: '🧑‍🚀', color: '#f59e0b',
     text: 'No login, works offline, everything saved. Exactly what I needed for a mountain trip with no internet.' },
   { name: 'Zara Khan',      role: 'Wedding Planner',        avatar: '👰', color: '#ec4899',
-    text: 'Managing wedding expenses across 20 people was a nightmare. SplitSync-Pro made it actually enjoyable!' },
+    text: 'Managing wedding expenses across 20 people was a nightmare. SplitSync Pro made it actually enjoyable!' },
   { name: 'Arjun Mehta',    role: 'Software Engineer',      avatar: '👨‍💻', color: '#14b8a6',
     text: 'The analytics are beautiful. Seeing category breakdowns per trip helps me budget future trips better.' },
 ];
