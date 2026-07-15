@@ -184,6 +184,7 @@ export function LandingNavbar() {
 // ── App Navbar (shown inside /app) ─────────────────────────────────────────
 export function AppNavbar({ onMenuToggle }) {
   const { isDark, toggleTheme } = useTheme();
+  const { canInstall, install } = usePWAInstall();
   const { query, setQuery, results, total } = useSearch();
   const [searchFocused, setSearchFocused] = useState(false);
   const navigate = useNavigate();
@@ -197,17 +198,13 @@ export function AppNavbar({ onMenuToggle }) {
       </button>
 
       {/* Logo (mobile) */}
-          <Link to="/" className="flex items-center gap-2">
-            <img
-              src="/logo.png"
-              alt="SplitSync Pro Logo"
-              className="w-10 h-10 object-contain"
-            />
-
-            <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              SplitSync<span className="text-emerald-500"> Pro</span>
-            </span>
-          </Link>
+      <Link to="/" className="flex items-center gap-2">
+        <img
+          src="/logo.png"
+          alt="SplitSync Pro Logo"
+          className="w-10 h-10 object-contain"
+        />
+      </Link>
 
       {/* Search */}
       <div className="relative flex-1 max-w-md hidden sm:block">
@@ -227,6 +224,16 @@ export function AppNavbar({ onMenuToggle }) {
       </div>
 
       <div className="ml-auto flex items-center gap-2">
+        {canInstall && (
+          <Button
+          variant="ghost"
+          onClick={install}
+          aria-label="Install App"
+          title="Install App"
+          >
+            <MdDownload size={18}/>
+          </Button>
+        )}
         {/* Theme toggle */}
         <button onClick={toggleTheme}
           className="p-2 rounded-lg text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">

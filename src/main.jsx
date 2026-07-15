@@ -18,13 +18,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 // so once the app shell is cached it works fully offline / with no signal.
 registerSW({
   immediate: true,
-  onNeedRefresh() {
-    // A new version was precached in the background. Since this is a
-    // local-data app, silently activate it on the next load rather than
-    // interrupting the user with a prompt.
-    console.log('SplitSync Pro: new version ready, will apply on next load.');
-  },
-  onOfflineReady() {
-    console.log('SplitSync Pro: ready to work offline.');
-  },
 });

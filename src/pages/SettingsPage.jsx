@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   MdSettings, MdDeleteForever,
-  MdFileUpload, MdFileDownload, MdCheck,
+  MdFileUpload, MdFileDownload, MdDownload, MdCheck,
 } from 'react-icons/md';
 import PageWrapper  from '../components/layout/PageWrapper';
 import PageHeader   from '../components/layout/PageHeader';
@@ -14,6 +14,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { CURRENCIES } from '../constants';
 import { exportJSON, importJSON } from '../utils/exportImport';
+import { usePWAInstall } from '../hooks/usePWAInstall';
 
 function Section({ title, icon, children }) {
   return (
@@ -36,6 +37,7 @@ export default function SettingsPage() {
   const { theme, toggleTheme }  = useTheme();
   const { toast } = useToast();
   const fileRef   = useRef(null);
+  const { canInstall, install } = usePWAInstall();
 
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -95,6 +97,22 @@ export default function SettingsPage() {
                 ))}
               </div>
             </div>
+            {canInstall && 
+              <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
+                <div>
+                  <p className="text-sm font-medium text-gray-900 dark:text-gray-100">Download App</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Use application without any internet connection</p>
+                </div>
+                <Button
+                  variant="gradient"
+                  onClick={install}
+                  aria-label="Install App"
+                  title="Install App"
+                >
+                  <MdDownload size={18}/>Install App
+                </Button>
+              </div>
+            }
           </div>
         </Section>
 

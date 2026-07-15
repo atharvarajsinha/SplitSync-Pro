@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   MdDashboard, MdCardTravel, MdReceipt, MdPeople,
   MdBarChart, MdSettings, MdFileDownload, MdClose,
-  MdAccountBalanceWallet,
+  MdAccountBalanceWallet, MdDownload,
 } from 'react-icons/md';
 import { useApp } from '../../context/AppContext';
 import { Link } from 'react-router-dom';
+import { usePWAInstall } from '../../hooks/usePWAInstall';
+import Button from '../ui/Button';
 
 const TOP_NAV = [
   { to: '/app/dashboard', icon: MdDashboard,           label: 'Dashboard'  },
@@ -22,7 +24,7 @@ const TRIP_NAV = (tripId) => [
 ];
 
 const BOTTOM_NAV = [
-  { to: '/app/export',   icon: MdFileDownload, label: 'Export'   },
+  { to: '/app/export',   icon: MdFileDownload, label: 'Export Trips'   },
   { to: '/app/settings', icon: MdSettings,     label: 'Settings' },
 ];
 
@@ -46,6 +48,7 @@ function NavItem({ to, icon: Icon, label, onClick }) {
 
 function SidebarContent({ tripId, onClose }) {
   const { getTripById } = useApp();
+  const { canInstall, install } = usePWAInstall();
   const trip = tripId ? getTripById(tripId) : null;
 
   return (
@@ -92,12 +95,30 @@ function SidebarContent({ tripId, onClose }) {
         )}
       </nav>
 
-      {/* Bottom nav */}
       <div className="px-3 py-4 border-t border-gray-200 dark:border-gray-700 space-y-1 shrink-0">
-        {BOTTOM_NAV.map(item => (
-          <NavItem key={item.to} {...item} onClick={onClose} />
+        {BOTTOM_NAV.map((item) => (
+          <NavItem
+            key={item.to}
+            {...item}
+            onClick={onClose}
+          />
         ))}
       </div>
+
+      {canInstall && (
+        <div className="px-3 py-4 border-t border-gray-200 dark:border-gray-700 space-y-1 shrink-0">
+          <Button
+            variant="gradient"
+            className="w-full justify-start items-center"
+            onClick={install}
+            aria-label="Install App"
+            title="Install App"
+          >
+            <MdDownload size={18} className="mr-3 shrink-0" />
+            <span>Install App</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
